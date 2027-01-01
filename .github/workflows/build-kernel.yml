@@ -1,4 +1,4 @@
-name: Build ares kernel
+hhname: Build ares kernel
 
 on:
   push:
