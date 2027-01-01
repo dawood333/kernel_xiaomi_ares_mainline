@@ -1,4 +1,4 @@
-hhname: Build ares kernel (LLVM 23.1.7)
+name: Build ares kernel (LLVM 23.1.7)
 
 on:
   push:
@@ -53,7 +53,7 @@ jobs:
         run: |
           set -o pipefail
           args=(-j"$(nproc)" O=out ARCH=arm64 LLVM="$HOME/clang/bin/")
-          make "${args[@]}" ares_defconfig
+          make "${args[@]}" ares_b25_defconfig
           make "${args[@]}" Image.gz dtbs modules 2>&1 | tee build.log
 
       - name: Collect outputs
