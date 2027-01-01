@@ -1,8 +1,8 @@
-name: Build ares kernel (LLVM 23.1.7)
+name: Build ares kernel and Wi-Fi modules
 
 on:
   push:
-    branches: [ci/build-kernel-llvm23.1.7]
+    branches: [ci/wifi-6.18]
   workflow_dispatch:
 
 permissions:
@@ -52,14 +52,30 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          args=(-j"$(nproc)" O=out ARCH=arm64 LLVM="$HOME/clang/bin/")
+          args=(-j"$(nproc)" LOCALVERSION= O=out ARCH=arm64 LLVM="$HOME/clang/bin/")
           make "${args[@]}" ares_b25_defconfig
           make "${args[@]}" Image.gz dtbs modules 2>&1 | tee build.log
+
+      - name: Fetch MediaTek module sources
+        run: |
+          get() {
+            git init -q "$3" && git -C "$3" fetch -q --depth=1 "https://github.com/$1" "$2" && git -C "$3" checkout -q FETCH_HEAD
+          }
+          get dawood333/vendor_mediatek_kernel_modules-6.12 bc56786892eb219c332851722f6e97f91b318fd6 ../vmods
+          get dawood333/android_kernel_xiaomi_mt6893-device-modules f75723d07ada7e706494f9d94925b86b0d6d9aef ../devmods
+          git -C ../vmods apply "$PWD/ci/wifi/modules-6.18.patch"
+          git -C ../devmods apply "$PWD/ci/wifi/device-modules-6.18.patch"
+
+      - name: Build Wi-Fi modules
+        run: |
+          set -o pipefail
+          ci/wifi/build.sh out ../vmods ../devmods wifi-ko LOCALVERSION= ARCH=arm64 LLVM="$HOME/clang/bin/" 2>&1 | tee -a build.log
+          modinfo -F vermagic wifi-ko/*.ko
 
       - name: Collect outputs
         run: |
           set -o pipefail
-          args=(O=out ARCH=arm64 LLVM="$HOME/clang/bin/")
+          args=(LOCALVERSION= O=out ARCH=arm64 LLVM="$HOME/clang/bin/")
           make "${args[@]}" INSTALL_MOD_PATH="$PWD/modroot" INSTALL_MOD_STRIP=1 modules_install
           mkdir release
           cp out/arch/arm64/boot/Image.gz out/arch/arm64/boot/dts/mediatek/mt6893-xiaomi-ares.dtb release/
@@ -67,11 +83,13 @@ jobs:
           find modroot/lib/modules -maxdepth 2 -type l -delete
           tar -C modroot -czf release/modules.tar.gz lib
           cp /tmp/clang-version.txt release/
+          "$HOME/clang/bin/llvm-strip" --strip-debug wifi-ko/*.ko
+          tar -czf release/wifi-modules.tar.gz wifi-ko
           (cd release && sha256sum * > SHA256SUMS)
 
       - uses: actions/upload-artifact@v7
         with:
-          name: ares-kernel-llvm23.1.7-${{ github.sha }}
+          name: ares-kernel-wifi-${{ github.sha }}
           path: release/
           if-no-files-found: error
 
