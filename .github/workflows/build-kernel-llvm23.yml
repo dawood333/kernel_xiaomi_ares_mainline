@@ -1,16 +1,16 @@
-hhname: Build ares kernel
+hhname: Build ares kernel (LLVM 23.1.7)
 
 on:
   push:
-    branches: [ci/build-kernel]
+    branches: [ci/build-kernel-llvm23.1.7]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 env:
-  CLANG_VERSION: clang-r614150
-  CLANG_URL: https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/mirror-goog-main-llvm-toolchain-source/clang-r614150.tar.gz
+  CLANG_VERSION: llvm-23.1.7
+  CLANG_URL: https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/LLVM-23.1.7-Linux-X64.tar.xz
 
 jobs:
   build:
@@ -40,15 +40,14 @@ jobs:
         if: steps.clang-cache.outputs.cache-hit != 'true'
         run: |
           mkdir -p "$HOME/clang"
-          curl -fL --retry 5 --retry-all-errors -o /tmp/clang.tar.gz "$CLANG_URL"
-          tar -xzf /tmp/clang.tar.gz -C "$HOME/clang"
-          rm /tmp/clang.tar.gz
+          curl -fL --retry 5 --retry-all-errors -o /tmp/clang.tar.xz "$CLANG_URL"
+          tar -xJf /tmp/clang.tar.xz -C "$HOME/clang" --strip-components=1
+          rm /tmp/clang.tar.xz
 
       - name: Check Clang version
         run: |
           "$HOME/clang/bin/clang" --version | tee /tmp/clang-version.txt
-          grep -q 'r614150' /tmp/clang-version.txt
-          grep -q 'clang version 23\.0\.1' /tmp/clang-version.txt
+          grep -q 'clang version 23\.1\.7' /tmp/clang-version.txt
 
       - name: Build
         run: |
@@ -72,7 +71,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: ares-kernel-${{ github.sha }}
+          name: ares-kernel-llvm23.1.7-${{ github.sha }}
           path: release/
           if-no-files-found: error
 
