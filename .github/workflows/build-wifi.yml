@@ -1,4 +1,4 @@
-name: Build ares kernel and Wi-Fi modules
+name: Build ares kernel, Wi-Fi and GPU modules
 
 on:
   push:
@@ -72,6 +72,13 @@ jobs:
           ci/wifi/build.sh out ../vmods ../devmods wifi-ko LOCALVERSION= ARCH=arm64 LLVM="$HOME/clang/bin/" 2>&1 | tee -a build.log
           modinfo -F vermagic wifi-ko/*.ko
 
+      - name: Build GPU (Mali) module
+        run: |
+          set -o pipefail
+          git -C ../vmods apply "$PWD/ci/gpu/mali-6.18.patch"
+          ci/gpu/build.sh out ../vmods gpu-ko LOCALVERSION= ARCH=arm64 LLVM="$HOME/clang/bin/" 2>&1 | tee -a build.log
+          modinfo -F vermagic gpu-ko/mali_kbase.ko
+
       - name: Collect outputs
         run: |
           set -o pipefail
@@ -85,6 +92,8 @@ jobs:
           cp /tmp/clang-version.txt release/
           "$HOME/clang/bin/llvm-strip" --strip-debug wifi-ko/*.ko
           tar -czf release/wifi-modules.tar.gz wifi-ko
+          "$HOME/clang/bin/llvm-strip" --strip-debug gpu-ko/*.ko
+          tar -czf release/gpu-modules.tar.gz gpu-ko
           (cd release && sha256sum * > SHA256SUMS)
 
       - uses: actions/upload-artifact@v7

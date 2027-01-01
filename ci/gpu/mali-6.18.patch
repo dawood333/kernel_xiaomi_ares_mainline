@@ -1,0 +1,865 @@
+diff -ru a/gpu/Kbuild b/gpu/Kbuild
+--- a/gpu/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/Kbuild	2027-01-01 23:01:42.594641016 +0300
+@@ -1,4 +1,4 @@
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ # MT6893 has the Mali r49p1 driver of mali_avalon, with its own platform code.
+ ifeq ($(MTK_PLATFORM_VERSION),mt6893)
+ obj-m += gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/memory_group_manager/
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/Kbuild	2027-01-01 23:01:42.601751132 +0300
+@@ -21,8 +21,8 @@
+ #
+ # ccflags
+ #
+-src:=$(if $(patsubst /%,,$(src)),$(srctree)/$(src),$(src))
+-ccflags-y += -I$(srctree)/$(src)/../../../include
++src:=$(if $(patsubst /%,,$(src)),$(abspath $(src)),$(src))
++ccflags-y += -I$(abspath $(src))/../../../include
+ 
+ subdir-ccflags-y += $(ccflags-y)
+ 
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/dma_buf_test_exporter/Makefile b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/dma_buf_test_exporter/Makefile
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/dma_buf_test_exporter/Makefile	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/dma_buf_test_exporter/Makefile	2027-01-01 23:01:42.612651875 +0300
+@@ -18,7 +18,7 @@
+ #
+ #
+ 
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ ccflags-y = -I$(KO_CODE_PATH)/../../../gpu/arm/midgard/include \
+             -I$(srctree)/drivers/dma-buf/heaps \
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/memory_group_manager/Makefile b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/memory_group_manager/Makefile
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/memory_group_manager/Makefile	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/memory_group_manager/Makefile	2027-01-01 23:01:42.636602944 +0300
+@@ -18,7 +18,7 @@
+ #
+ #
+ 
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ ccflags-y = -I$(KO_CODE_PATH)/../../../gpu/arm/midgard/include -I$(DEVICE_MODULES_PATH)/include/
+ subdir-ccflags-y += $(ccflags-y)
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/protected_memory_allocator/Makefile b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/protected_memory_allocator/Makefile
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/protected_memory_allocator/Makefile	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/base/arm/protected_memory_allocator/Makefile	2027-01-01 23:01:42.605207314 +0300
+@@ -18,7 +18,7 @@
+ #
+ #
+ 
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ ccflags-y = -I$(KO_CODE_PATH)/../../../gpu/arm/midgard/include \
+             -I$(srctree)/drivers/dma-buf/heaps \
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Kbuild-mtk-custom-env b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Kbuild-mtk-custom-env
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Kbuild-mtk-custom-env	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Kbuild-mtk-custom-env	2027-01-01 23:01:42.689114719 +0300
+@@ -7,7 +7,7 @@
+ 
+ $(info *GPU [mtk-Kbuild] building r49p1 DDK ...)
+ 
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ MTK_TOP = $(srctree)/drivers/misc/mediatek/
+ 
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Kbuild.bak b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Kbuild.bak
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Kbuild.bak	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Kbuild.bak	2027-01-01 23:01:42.732559440 +0300
+@@ -20,7 +20,7 @@
+ 
+ # make $(src) as absolute path if it is not already, by prefixing $(srctree)
+ # This is to prevent any build issue due to wrong path.
+-src:=$(if $(patsubst /%,,$(src)),$(srctree)/$(src),$(src))
++src:=$(if $(patsubst /%,,$(src)),$(abspath $(src)),$(src))
+ 
+ #
+ # Prevent misuse when Kernel configurations are not present by default
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Makefile b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Makefile
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Makefile	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/Makefile	2027-01-01 23:01:42.668427739 +0300
+@@ -492,8 +492,8 @@
+ # This is to prevent any build issue due to wrong path.
+ 
+ # MTK modify for Google build.sh
+-# src:=$(if $(patsubst /%,,$(src)),$(srctree)/$(src),$(src))
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++# src:=$(if $(patsubst /%,,$(src)),$(abspath $(src)),$(src))
++KO_CODE_PATH := $(abspath $(src))
+ 
+ #
+ # Prevent misuse when Kernel configurations are not present by default
+@@ -545,8 +545,6 @@
+ $(info *GPU [mtk-Kbuild] src = $(src))
+ $(info *GPU [mtk-Kbuild] srctree = $(srctree))
+ $(info *GPU [mtk-Kbuild] KO_CODE_PATH = $(KO_CODE_PATH))
+-include $(KO_CODE_PATH)/Kbuild-mtk-custom-env
+-include $(KO_CODE_PATH)/platform/mtk_platform_common/Kbuild
+ ccflags-y += -I$(KO_CODE_PATH)/include
+ subdir-ccflags-y += -I$(KO_CODE_PATH)/include
+ 
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/arbiter/mali_kbase_arbiter_pm.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/arbiter/mali_kbase_arbiter_pm.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/arbiter/mali_kbase_arbiter_pm.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/arbiter/mali_kbase_arbiter_pm.c	2027-01-01 23:01:42.936947718 +0300
+@@ -289,8 +289,7 @@
+ 	INIT_WORK(&arb_vm_state->vm_resume_work, kbase_arbiter_pm_resume_wq);
+ 	arb_vm_state->vm_arb_starting = false;
+ 	atomic_set(&kbdev->pm.gpu_users_waiting, 0);
+-	hrtimer_init(&arb_vm_state->vm_request_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	arb_vm_state->vm_request_timer.function = request_timer_callback;
++	hrtimer_setup(&arb_vm_state->vm_request_timer, request_timer_callback, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	kbdev->pm.arb_vm_state = arb_vm_state;
+ 
+ 	err = kbase_arbif_init(kbdev);
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_gpuprops_backend.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_gpuprops_backend.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_gpuprops_backend.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_gpuprops_backend.c	2027-01-01 23:01:43.165048458 +0300
+@@ -27,7 +27,6 @@
+ #include <device/mali_kbase_device.h>
+ #include <mali_kbase_hwaccess_gpuprops.h>
+ #include <mali_kbase_gpuprops_private_types.h>
+-#include <mtk_gpufreq.h>
+ 
+ int kbase_backend_gpuprops_get(struct kbase_device *kbdev, struct kbasep_gpuprops_regdump *regdump)
+ {
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_irq_linux.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_irq_linux.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_irq_linux.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_irq_linux.c	2027-01-01 23:01:43.185112768 +0300
+@@ -358,9 +358,7 @@
+ 			err = -EINVAL;
+ 		} else {
+ 			kbasep_irq_test_data.timeout = 0;
+-			hrtimer_init(&kbasep_irq_test_data.timer, CLOCK_MONOTONIC,
+-				     HRTIMER_MODE_REL);
+-			kbasep_irq_test_data.timer.function = kbasep_test_interrupt_timeout;
++			hrtimer_setup(&kbasep_irq_test_data.timer, kbasep_test_interrupt_timeout, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 
+ 			/* trigger interrupt */
+ 			kbase_reg_write32(kbdev, mask_offset, 0x1);
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_jm_hw.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_jm_hw.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_jm_hw.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_jm_hw.c	2027-01-01 23:01:43.144668215 +0300
+@@ -1261,8 +1261,7 @@
+ 
+ 	INIT_WORK(&kbdev->hwaccess.backend.reset_work, kbasep_reset_timeout_worker);
+ 
+-	hrtimer_init(&kbdev->hwaccess.backend.reset_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	kbdev->hwaccess.backend.reset_timer.function = kbasep_reset_timer_callback;
++	hrtimer_setup(&kbdev->hwaccess.backend.reset_timer, kbasep_reset_timer_callback, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 
+ 	return 0;
+ }
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_js_backend.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_js_backend.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_js_backend.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_js_backend.c	2027-01-01 23:01:43.147081412 +0300
+@@ -345,8 +345,7 @@
+ {
+ 	struct kbase_backend_data *backend = &kbdev->hwaccess.backend;
+ 
+-	hrtimer_init(&backend->scheduling_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	backend->scheduling_timer.function = timer_callback;
++	hrtimer_setup(&backend->scheduling_timer, timer_callback, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	backend->timer_running = false;
+ 
+ 	return 0;
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_pm_driver.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_pm_driver.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_pm_driver.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_pm_driver.c	2027-01-01 23:01:43.180364380 +0300
+@@ -2622,8 +2622,7 @@
+ 
+ 	INIT_WORK(&stt->work, shader_poweroff_timer_stop_callback);
+ 
+-	hrtimer_init(&stt->timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	stt->timer.function = shader_tick_timer_callback;
++	hrtimer_setup(&stt->timer, shader_tick_timer_callback, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	stt->configured_interval = HR_TIMER_DELAY_NSEC(DEFAULT_PM_GPU_POWEROFF_TICK_NS);
+ 	stt->default_ticks = DEFAULT_PM_POWEROFF_TICK_SHADER;
+ 	stt->configured_ticks = stt->default_ticks;
+@@ -3971,8 +3970,7 @@
+ 		rtdata.timed_out = false;
+ 
+ 		/* Create a timer to use as a timeout on the reset */
+-		hrtimer_init_on_stack(&rtdata.timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-		rtdata.timer.function = kbasep_reset_timeout;
++		hrtimer_setup_on_stack(&rtdata.timer, kbasep_reset_timeout, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 		goto whitebox_directly_hard_reset;
+ 	}
+ #endif /* CONFIG_MALI_MTK_WHITEBOX_DIRECTLY_HARD_RESET */
+@@ -4017,8 +4015,7 @@
+ 	rtdata.timed_out = false;
+ 
+ 	/* Create a timer to use as a timeout on the reset */
+-	hrtimer_init_on_stack(&rtdata.timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	rtdata.timer.function = kbasep_reset_timeout;
++	hrtimer_setup_on_stack(&rtdata.timer, kbasep_reset_timeout, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 
+ 	hrtimer_start(&rtdata.timer, HR_TIMER_DELAY_MSEC(RESET_TIMEOUT), HRTIMER_MODE_REL);
+ 
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_pm_metrics.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_pm_metrics.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_pm_metrics.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/backend/gpu/mali_kbase_pm_metrics.c	2027-01-01 23:01:43.190285621 +0300
+@@ -240,8 +240,7 @@
+ 	spin_lock_init(&kbdev->pm.backend.metrics.lock);
+ 
+ #ifdef CONFIG_MALI_MIDGARD_DVFS
+-	hrtimer_init(&kbdev->pm.backend.metrics.timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	kbdev->pm.backend.metrics.timer.function = dvfs_callback;
++	hrtimer_setup(&kbdev->pm.backend.metrics.timer, dvfs_callback, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	kbdev->pm.backend.metrics.initialized = true;
+ 	atomic_set(&kbdev->pm.backend.metrics.timer_state, TIMER_OFF);
+ 	kbase_pm_metrics_start(kbdev);
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/csf/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/csf/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/csf/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/csf/Kbuild	2027-01-01 23:01:43.126744307 +0300
+@@ -18,7 +18,7 @@
+ #
+ #
+ 
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ mali_kbase-y += \
+     csf/mali_kbase_csf_util.o \
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/csf/mali_kbase_csf_scheduler.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/csf/mali_kbase_csf_scheduler.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/csf/mali_kbase_csf_scheduler.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/csf/mali_kbase_csf_scheduler.c	2027-01-01 23:01:43.111067363 +0300
+@@ -7653,8 +7653,7 @@
+ #endif /* !CONFIG_MALI_NO_MALI */
+ 
+ 	spin_lock_init(&scheduler->gpu_metrics_lock);
+-	hrtimer_init(&scheduler->gpu_metrics_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
+-	scheduler->gpu_metrics_timer.function = gpu_metrics_timer_callback;
++	hrtimer_setup(&scheduler->gpu_metrics_timer, gpu_metrics_timer_callback, CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
+ #endif /* CONFIG_MALI_TRACE_POWER_GPU_WORK_PERIOD */
+ 
+ 	atomic_set(&scheduler->gpu_idle_timer_enabled, false);
+@@ -7694,13 +7693,11 @@
+ 	KBASE_KTRACE_ADD(kbdev, SCHED_SUSPENDED, NULL, scheduler->state);
+ 	scheduler->csg_scheduling_period_ms = CSF_SCHEDULER_TIME_TICK_MS;
+ 	scheduler_doorbell_init(kbdev);
+-	hrtimer_init(&scheduler->tick_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	scheduler->tick_timer.function = tick_timer_callback;
++	hrtimer_setup(&scheduler->tick_timer, tick_timer_callback, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 
+ #if IS_ENABLED(CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY)
+ 	scheduler->apo_support = ged_gpu_apo_support();
+-	hrtimer_init(&scheduler->apo_idle_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	scheduler->apo_idle_timer.function = apo_idle_timer_callback;
++	hrtimer_setup(&scheduler->apo_idle_timer, apo_idle_timer_callback, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ #endif /* CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY */
+ 
+ #if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
+@@ -7729,8 +7726,7 @@
+ 	kbdev->api_sync_restore_always_on = false;
+ 	kbdev->api_sync_timeout_ms = API_SYNC_DEFAULT_TIMEOUT_MS;
+ 
+-	hrtimer_init(&kbdev->api_sync_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	kbdev->api_sync_timer.function = api_sync_timer_callback;
++	hrtimer_setup(&kbdev->api_sync_timer, api_sync_timer_callback, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	kbdev->api_sync_debug_level = API_SYNC_FLAG_DEBUG_INIT;
+ #endif
+ 
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_core_linux.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_core_linux.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_core_linux.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_core_linux.c	2027-01-01 23:01:42.660406944 +0300
+@@ -5299,6 +5299,10 @@
+ 
+ 	pdev = to_platform_device(kbdev->dev);
+ 
++err = kbase_mt6893_soc_init(kbdev);
++	if (err)
++		return err;
++
+ #if defined(CONFIG_REGULATOR)
+ 	/* Since the error code EPROBE_DEFER causes the entire probing
+ 	 * procedure to be restarted from scratch at a later time,
+@@ -7083,7 +7087,8 @@
+ #if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
+ static const struct of_device_id kbase_dt_ids[] = { { .compatible = "arm,mali-valhall" },
+ #else
+-static const struct of_device_id kbase_dt_ids[] = { { .compatible = "arm,malit6xx" },
++static const struct of_device_id kbase_dt_ids[] = { { .compatible = "mediatek,mt6893-mali" },
++						    { .compatible = "arm,malit6xx" },
+ 						    { .compatible = "arm,mali-midgard" },
+ 						    { .compatible = "arm,mali-bifrost" },
+ 						    { .compatible = "arm,mali-valhall" },
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_fence_ops.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_fence_ops.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_fence_ops.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_fence_ops.c	2027-01-01 23:01:42.752210020 +0300
+@@ -81,15 +81,13 @@
+ 					       .get_driver_name = kbase_fence_get_driver_name,
+ 					       .get_timeline_name = kbase_fence_get_timeline_name,
+ 					       .enable_signaling = kbase_fence_enable_signaling,
+-					       .fence_value_str = kbase_fence_fence_value_str,
+ 					       .release = kbase_fence_release };
+ #else
+ extern const struct dma_fence_ops kbase_fence_ops; /* silence checker warning */
+ const struct dma_fence_ops kbase_fence_ops = { .wait = dma_fence_default_wait,
+ 					       .get_driver_name = kbase_fence_get_driver_name,
+ 					       .get_timeline_name = kbase_fence_get_timeline_name,
+-					       .enable_signaling = kbase_fence_enable_signaling,
+-					       .fence_value_str = kbase_fence_fence_value_str };
++					       .enable_signaling = kbase_fence_enable_signaling };
+ #endif /* MALI_USE_CSF */
+ 
+ KBASE_EXPORT_TEST_API(kbase_fence_ops);
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_js.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_js.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_js.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_js.c	2027-01-01 23:01:42.756733829 +0300
+@@ -654,8 +654,7 @@
+ 	}
+ 
+ #if IS_ENABLED(CONFIG_MALI_TRACE_POWER_GPU_WORK_PERIOD)
+-	hrtimer_init(&jsdd->gpu_metrics_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	jsdd->gpu_metrics_timer.function = gpu_metrics_timer_callback;
++	hrtimer_setup(&jsdd->gpu_metrics_timer, gpu_metrics_timer_callback, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	jsdd->gpu_metrics_timer_needed = false;
+ 	jsdd->gpu_metrics_timer_running = false;
+ #endif
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_kinstr_prfcnt.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_kinstr_prfcnt.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_kinstr_prfcnt.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_kinstr_prfcnt.c	2027-01-01 23:01:42.671074019 +0300
+@@ -44,7 +44,8 @@
+ #include <uapi/linux/eventpoll.h>
+ #endif
+ 
+-#include <platform/mtk_mfg_counter.h>
++static inline void ares_no_ltr(void) {}
++void MTK_kbasep_vinstr_hwcnt_set_interval(unsigned int interval);
+ #ifdef CONFIG_MTK_PERF_TRACKER
+ #include <perf_tracker.h>
+ #endif
+@@ -287,9 +288,6 @@
+ static DEFINE_MUTEX(gpu_vinstr_mtk_lock);
+ 
+ static struct kbase_kinstr_prfcnt_client *mtk_cli = NULL;
+-struct mtk_gpu_perf{
+-	uint64_t counter[VINSTR_PERF_COUNTER_LAST];
+-};
+ 
+ /**
+  * kbasep_kinstr_prfcnt_next_dump_time_ns() - Calculate the next periodic
+@@ -724,7 +722,7 @@
+ 	/* MTK GPU PMU */
+ 	if (mtk_pm_tool == pm_ltr && ds5_used == 0) {
+ 		kernel_dump = tmp_buf->dump_buf;
+-		MTK_update_gpu_LTR();
++		ares_no_ltr();
+ 	}
+ 
+ 	/* Make the sample ready and copy it to the userspace mapped buffer */
+@@ -1404,8 +1402,7 @@
+ 
+ 	mutex_init(&kinstr_ctx->lock);
+ 	INIT_LIST_HEAD(&kinstr_ctx->clients);
+-	hrtimer_init(&kinstr_ctx->dump_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+-	kinstr_ctx->dump_timer.function = kbasep_kinstr_prfcnt_dump_timer;
++	hrtimer_setup(&kinstr_ctx->dump_timer, kbasep_kinstr_prfcnt_dump_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 	INIT_WORK(&kinstr_ctx->dump_work, kbasep_kinstr_prfcnt_dump_worker);
+ 
+ 	*out_kinstr_ctx = kinstr_ctx;
+@@ -2292,197 +2289,6 @@
+ 	return;
+ }
+ 
+-/* MTK GPU PMU */
+-void MTK_update_mtk_pm(int flag)
+-{
+-	mtk_pm_tool = flag;
+-}
+-
+-int MTK_get_mtk_pm(void)
+-{
+-	return mtk_pm_tool;
+-}
+-
+-
+-// struct kbase_ioctl_hwcnt_reader_setup *setup)
+-int MTK_kbase_vinstr_hwcnt_reader_setup(
+-	struct kbase_kinstr_prfcnt_context *kinstr_ctx,
+-	union kbase_ioctl_kinstr_prfcnt_setup *setup)
+-{
+-	int err, ret;
+-	const uint64_t user_data_sample = 0xDEADBEEF;
+-	int fd;
+-	size_t item_count, max_item_count;
+-	size_t bytes;
+-	struct prfcnt_request_item *req_arr = NULL;
+-	struct kbase_kinstr_prfcnt_client *cli = NULL;
+-	const size_t max_bytes = 32 * sizeof(*req_arr);
+-	const struct kbase_hwcnt_metadata *metadata;
+-	struct prfcnt_request_item req_arr_[] = {
+-		{
+-	    .hdr.item_type = PRFCNT_REQUEST_TYPE_MODE,
+-	    .hdr.item_version = HWCNT_READER_API,
+-	    .u.req_mode.mode = PRFCNT_MODE_PERIODIC,
+-	    .u.req_mode.mode_config.periodic.period_ns = KINSTR_PRFCNT_PERIOD_NS,
+-		},
+-		{
+-	    .hdr.item_type = PRFCNT_REQUEST_TYPE_ENABLE,
+-	    .hdr.item_version = HWCNT_READER_API,
+-	    .u.req_enable.block_type = PRFCNT_BLOCK_TYPE_FE,
+-	    .u.req_enable.set = PRFCNT_SET_PRIMARY,
+-	    .u.req_enable.enable_mask[0] = 0xFFFFFFFFFFFFFFFF,
+-	    .u.req_enable.enable_mask[1] = 0x0000000000000000,
+-		},
+-		{
+-	    .hdr.item_type = FLEX_LIST_TYPE_NONE,
+-	    .hdr.item_version = 0,
+-		}
+-	};
+-
+-	if (!kinstr_ctx || !setup)
+-	{
+-		return -EINVAL;
+-	}
+-	item_count = setup->in.request_item_count;
+-	metadata = kbase_hwcnt_virtualizer_metadata(kinstr_ctx->hvirt);
+-	max_item_count = kbasep_kinstr_prfcnt_get_enum_info_count(metadata);
+-
+-	/* Limiting the request items to 2x of the expected: accommodating
+-	 * moderate duplications but rejecting excessive abuses.
+-	 */
+-	// if (item_count > 2 * max_item_count)
+-	// 	return -EINVAL;
+-
+-	/* Only after the initial validation do we want to add more information to the
+-	 * prfcnt context, in order to avoid the dependency on the enum_info IOCTL
+-	 * before setting up the context.
+-	 */
+-	kinstr_ctx->info_item_count = max_item_count;
+-
+-	/* Further limiting the max bytes to copy from userspace by setting it in the following
+-	 * fashion: a maximum of 1 mode item, 4 types of 3 sets for a total of 12 enable items,
+-	 * each currently at the size of prfcnt_request_item.
+-	 *
+-	 * Note: if more request types get added, this max limit needs to be updated.
+-	 */
+-
+-	/* Create req_arr which number = item_count */
+-	err = kbasep_kinstr_prfcnt_client_create(kinstr_ctx, setup, &cli, req_arr_);
+-
+-	if (err)
+-	{
+-		goto error;
+-	}
+-	else {
+-		// cli->active = true;
+-		/* Start Client */
+-		ret = kbasep_kinstr_prfcnt_client_start(cli, (__u64)user_data_sample);
+-	}
+-
+-	fd = err;
+-
+-	/* Add the new client. No need to reschedule worker, as not periodic */
+-	mutex_lock(&kinstr_ctx->lock);
+-	mutex_lock(&gpu_vinstr_mtk_lock);
+-
+-	kinstr_ctx->client_count++;
+-	list_add(&cli->node, &kinstr_ctx->clients);
+-	mtk_cli = cli;
+-	ds5_used = 0;
+-	mutex_unlock(&kinstr_ctx->lock);
+-	mutex_unlock(&gpu_vinstr_mtk_lock);
+-	kfree(req_arr);
+-	return fd;
+-error:
+-	kbasep_kinstr_prfcnt_client_destroy(cli);
+-	kfree(req_arr);
+-	return err;
+-}
+-
+-
+ void MTK_kbasep_vinstr_hwcnt_set_interval(unsigned int interval)
+ {
+-	mutex_lock(&gpu_vinstr_mtk_lock);
+-	if (mtk_cli != NULL) {
+-		kbasep_kinstr_hwcnt_reader_ioctl_set_interval(mtk_cli, interval);
+-	}
+-	mutex_unlock(&gpu_vinstr_mtk_lock);
+-	return;
+ }
+-
+-void MTK_kbasep_vinstr_hwcnt_release(void)
+-{
+-	mtk_pm_tool = pm_non;
+-	ds5_used = 1;
+-	mutex_lock(&gpu_vinstr_mtk_lock);
+-	if (mtk_cli != NULL) {
+-		mutex_lock(&mtk_cli->kinstr_ctx->lock);
+-		mtk_cli->kinstr_ctx->suspend_count = 0;
+-		mtk_cli->kinstr_ctx->client_count--;
+-		list_del(&mtk_cli->node);
+-		mutex_unlock(&mtk_cli->kinstr_ctx->lock);
+-
+-		kbasep_kinstr_prfcnt_client_destroy(mtk_cli);
+-		mtk_cli = NULL;
+-	}
+-	mutex_unlock(&gpu_vinstr_mtk_lock);
+-}
+-
+-static inline void format_gpu_data(char *buf, u64 size, u64 *gpu_data, u32 lens)
+-{
+-	char *ptr = buf;
+-	char *buffer_end = buf + size;
+-	int i;
+-
+-	ptr += snprintf(ptr, buffer_end - ptr, "ARRAY[");
+-	for (i = 0; i < lens; i++) {
+-		ptr += snprintf(ptr, buffer_end - ptr, "%02llx, %02llx, %02llx, %02llx, %02llx, %02llx, %02llx, %02llx, ",
+-				(*(gpu_data+i)) & 0xff, (*(gpu_data+i) >> 8) & 0xff,
+-				(*(gpu_data+i) >> 16) & 0xff, (*(gpu_data+i) >> 24) & 0xff,
+-				(*(gpu_data+i) >> 32) & 0xff, (*(gpu_data+i) >> 40) & 0xff,
+-				(*(gpu_data+i) >> 48) & 0xff, (*(gpu_data+i) >> 56) & 0xff);
+-	}
+-	ptr -= 2;
+-	ptr += snprintf(ptr, buffer_end - ptr, "]");
+-}
+-
+-void MTK_update_gpu_LTR(void)
+-{
+-	unsigned int pm_gpu_loading = 0;
+-	struct mtk_gpu_perf gpu_perf_counter;
+-	unsigned int stall_counter[4] = {0};
+-	int i = 0;
+-
+-	char gpu_data_print[PRINT_BUFFER_SIZE] = {0};
+-	u32 gpu_data_ctl = 0;
+-
+-	mtk_get_gpu_loading(&pm_gpu_loading);
+-	gpu_perf_counter.counter[VINSTR_GPU_FREQ] = gpufreq_get_cur_freq(TARGET_DEFAULT);
+-	gpu_perf_counter.counter[VINSTR_GPU_VOLT] = gpufreq_get_cur_volt(TARGET_DEFAULT);
+-	gpu_perf_counter.counter[VINSTR_GPU_LOADING] = pm_gpu_loading;
+-
+-	for (i = VINSTR_GPU_ACTIVE; i <= VINSTR_LS_MEM_ATOMIC; i++) {
+-	int pmu_index = gpu_pmu_index[i];
+-	int j = 0;
+-	int stall_index =0;
+-
+-	if (i >= VINSTR_STALL0 && i <= VINSTR_STALL3) {
+-		gpu_perf_counter.counter[i] = stall_counter[stall_index];
+-		stall_index ++;
+-		continue;
+-	} else if  (i >= VINSTR_L2_EXT_WRITE_BEATS &&i <= VINSTR_L2_ANY_LOOKUP) {
+-		for (j = 0; j < L2_CNT; j++) {
+-			gpu_perf_counter.counter[i] += kernel_dump[pmu_index];
+-			pmu_index += MALI_COUNTERS_PER_BLOCK;
+-		}
+-	} else {
+-		gpu_perf_counter.counter[i] += kernel_dump[pmu_index];
+-	}
+-}
+-
+-#if IS_ENABLED(CONFIG_MTK_PERF_TRACKER) && IS_ENABLED(CONFIG_MTK_GPU_SWPM_SUPPORT)
+-	//format_gpu_data(sbin_data_print, sizeof(sbin_data_print), gpu_perf_counter.counter, VINSTR_PERF_COUNTER_LAST);
+-	//trace_perf_index_sbin(sbin_data_print, VINSTR_PERF_COUNTER_LAST, sbin_data_ctl);
+-	trace_perf_index_gpu(gpu_perf_counter.counter, VINSTR_PERF_COUNTER_LAST);
+-#endif
+-}
+\ No newline at end of file
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_mem_migrate.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_mem_migrate.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_mem_migrate.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/mali_kbase_mem_migrate.c	2027-01-01 23:01:42.721325300 +0300
+@@ -28,6 +28,15 @@
+ #include <mali_kbase_mem_migrate.h>
+ #include <mmu/mali_kbase_mmu.h>
+ 
++/* Linux 6.18 replaced the per-page movable flag. Without it the pages are
++ * simply never picked for migration by compaction.
++ */
++#include <linux/version.h>
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 17, 0)
++#define __SetPageMovable(page, mops) do { } while (0)
++#define __ClearPageMovable(page) do { } while (0)
++#endif
++
+ /* Static key used to determine if page migration is enabled or not */
+ static DEFINE_STATIC_KEY_FALSE(page_migration_static_key);
+ 
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/devicetree/mali_kbase_config_platform.h b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/devicetree/mali_kbase_config_platform.h
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/devicetree/mali_kbase_config_platform.h	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/devicetree/mali_kbase_config_platform.h	2027-01-01 23:01:42.959782600 +0300
+@@ -38,6 +38,7 @@
+ #define CLK_RATE_TRACE_OPS (&clk_rate_trace_ops)
+ 
+ extern struct kbase_pm_callback_conf pm_callbacks;
++int kbase_mt6893_soc_init(struct kbase_device *kbdev);
+ extern struct kbase_clk_rate_trace_op_conf clk_rate_trace_ops;
+ /**
+  * AUTO_SUSPEND_DELAY - Autosuspend delay
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/devicetree/mali_kbase_runtime_pm.c b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/devicetree/mali_kbase_runtime_pm.c
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/devicetree/mali_kbase_runtime_pm.c	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/devicetree/mali_kbase_runtime_pm.c	2027-01-01 23:01:42.962205668 +0300
+@@ -29,6 +29,117 @@
+ 
+ #include "mali_kbase_config_platform.h"
+ 
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/of.h>
++#include <linux/of_address.h>
++#include <linux/pm_domain.h>
++
++/* MT6893 (Xiaomi ares): the same SoC setup that the kernel's Panfrost does. */
++#define MFG_TIMESTAMP		0x130
++#define MFG_QCHANNEL_CON	0xb4
++#define MFG_DEBUG_SEL		0x170
++#define MFG_DEBUG_TOP		0x178
++
++static void __iomem *mfgcfg;
++
++static void mt6893_unmap(void *data)
++{
++	iounmap(mfgcfg);
++	mfgcfg = NULL;
++}
++
++static void mt6893_timestamp_enable(void)
++{
++	if (mfgcfg) {
++		writel(0x3, mfgcfg + MFG_TIMESTAMP);
++		(void)readl(mfgcfg + MFG_TIMESTAMP);
++	}
++}
++
++static void mt6893_bus_idle(struct kbase_device *kbdev)
++{
++	u32 val;
++
++	if (!mfgcfg)
++		return;
++
++	writel(0x1, mfgcfg + MFG_QCHANNEL_CON);
++	writel(0x3, mfgcfg + MFG_DEBUG_SEL);
++	if (readl_relaxed_poll_timeout_atomic(mfgcfg + MFG_DEBUG_TOP, val,
++					      val & BIT(2), 10, 10000))
++		dev_warn_once(kbdev->dev, "MFG bus idle wait timed out\n");
++}
++
++static void domain_detach(void *data)
++{
++	dev_pm_domain_detach(data, true);
++}
++
++static int devm_pm_domain_detach_action(struct device *dev, struct device *pd)
++{
++	return devm_add_action_or_reset(dev, domain_detach, pd);
++}
++
++static void link_del(void *data)
++{
++	device_link_del(data);
++}
++
++static int devm_device_link_action(struct device *dev, struct device_link *link)
++{
++	return devm_add_action_or_reset(dev, link_del, link);
++}
++
++/* The GPU node has one power domain per shader core group, so the driver
++ * core attaches none of them by itself.
++ */
++int kbase_mt6893_soc_init(struct kbase_device *kbdev)
++{
++	static const char * const names[] = {
++		"core0", "core1", "core2", "core3", "core4", "core5", "core6",
++	};
++	struct device *dev = kbdev->dev;
++	struct device_node *np;
++	unsigned int i;
++
++	if (!of_device_is_compatible(dev->of_node, "mediatek,mt6893-mali"))
++		return 0;
++
++	for (i = 0; i < ARRAY_SIZE(names); i++) {
++		struct device *pd = dev_pm_domain_attach_by_name(dev, names[i]);
++		struct device_link *link;
++		int err;
++
++		if (IS_ERR_OR_NULL(pd))
++			return pd ? PTR_ERR(pd) : -ENODEV;
++
++		link = device_link_add(dev, pd, DL_FLAG_STATELESS |
++				       DL_FLAG_PM_RUNTIME | DL_FLAG_RPM_ACTIVE);
++		if (!link) {
++			dev_pm_domain_detach(pd, true);
++			return -ENODEV;
++		}
++		/* devm actions run in reverse order: unlink, then detach */
++		err = devm_pm_domain_detach_action(dev, pd);
++		if (!err)
++			err = devm_device_link_action(dev, link);
++		if (err)
++			return err;
++	}
++
++	np = of_find_compatible_node(NULL, NULL, "xiaomi,ares-mfgcfg");
++	if (np) {
++		mfgcfg = of_iomap(np, 0);
++		of_node_put(np);
++	}
++	if (!mfgcfg) {
++		dev_warn(dev, "MFG config block not mapped\n");
++		return 0;
++	}
++	return devm_add_action_or_reset(dev, mt6893_unmap, NULL);
++}
++
+ static void enable_gpu_power_control(struct kbase_device *kbdev)
+ {
+ 	unsigned int i;
+@@ -112,6 +223,8 @@
+ 
+ #endif /* MALI_USE_CSF */
+ 
++	mt6893_timestamp_enable();
++
+ 	return ret;
+ }
+ 
+@@ -251,6 +364,7 @@
+ 	dev_dbg(kbdev->dev, "%s\n", __func__);
+ 
+ #if !MALI_USE_CSF
++	mt6893_bus_idle(kbdev);
+ 	disable_gpu_power_control(kbdev);
+ #endif
+ }
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6768/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6768/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6768/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6768/Kbuild	2027-01-01 23:01:42.816319929 +0300
+@@ -19,7 +19,7 @@
+ #
+ #
+ 
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ include $(KO_CODE_PATH)/Kbuild-mtk-custom-env
+ 
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6781/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6781/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6781/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6781/Kbuild	2027-01-01 23:01:43.055645765 +0300
+@@ -19,7 +19,7 @@
+ #
+ #
+ 
+-include $(srctree)/$(src)/Kbuild-mtk-custom-env
++include $(abspath $(src))/Kbuild-mtk-custom-env
+ 
+ mali_kbase-y += \
+ 	platform/$(MALI_PLATFORM_DIR)/mali_kbase_config_mt6781.o
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6789/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6789/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6789/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6789/Kbuild	2027-01-01 23:01:42.977239751 +0300
+@@ -19,7 +19,7 @@
+ #
+ #
+ 
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ include $(KO_CODE_PATH)/Kbuild-mtk-custom-env
+ 
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6833/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6833/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6833/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6833/Kbuild	2027-01-01 23:01:42.863983767 +0300
+@@ -19,7 +19,7 @@
+ #
+ #
+ 
+-include $(srctree)/$(src)/Kbuild-mtk-custom-env
++include $(abspath $(src))/Kbuild-mtk-custom-env
+ 
+ mali_kbase-y += \
+ 	platform/$(MALI_PLATFORM_DIR)/mali_kbase_config_mt6833.o
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6853/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6853/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6853/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6853/Kbuild	2027-01-01 23:01:42.830311669 +0300
+@@ -19,7 +19,7 @@
+ #
+ #
+ 
+-include $(srctree)/$(src)/Kbuild-mtk-custom-env
++include $(abspath $(src))/Kbuild-mtk-custom-env
+ 
+ mali_kbase-y += \
+ 	platform/$(MALI_PLATFORM_DIR)/mali_kbase_config_mt6853.o
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6877/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6877/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6877/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6877/Kbuild	2027-01-01 23:01:42.972854717 +0300
+@@ -19,7 +19,7 @@
+ #
+ #
+ 
+-include $(srctree)/$(src)/Kbuild-mtk-custom-env
++include $(abspath $(src))/Kbuild-mtk-custom-env
+ 
+ mali_kbase-y += \
+ 	platform/$(MALI_PLATFORM_DIR)/mali_kbase_config_mt6877.o
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6893/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6893/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6893/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6893/Kbuild	2027-01-01 23:01:42.835027470 +0300
+@@ -19,7 +19,7 @@
+ #
+ #
+ 
+-include $(if $(filter /%,$(src)),$(src),$(srctree)/$(src))/Kbuild-mtk-custom-env
++include $(if $(filter /%,$(src)),$(src),$(abspath $(src)))/Kbuild-mtk-custom-env
+ 
+ mali_kbase-y += \
+ 	platform/$(MALI_PLATFORM_DIR)/mali_kbase_config_mt6893.o
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6895/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6895/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6895/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6895/Kbuild	2027-01-01 23:01:42.968587703 +0300
+@@ -19,7 +19,7 @@
+ #
+ #
+ 
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ include $(KO_CODE_PATH)/Kbuild-mtk-custom-env
+ 
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6991/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6991/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6991/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/platform/mt6991/Kbuild	2027-01-01 23:01:43.051281619 +0300
+@@ -19,7 +19,7 @@
+ #
+ #
+ 
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ include $(KO_CODE_PATH)/Kbuild-mtk-custom-env
+ 
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/tests/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/tests/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/tests/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/tests/Kbuild	2027-01-01 23:01:42.903811554 +0300
+@@ -17,7 +17,7 @@
+ # http://www.gnu.org/licenses/gpl-2.0.html.
+ #
+ #
+-src:=$(if $(patsubst /%,,$(src)),$(srctree)/$(src),$(src))
++src:=$(if $(patsubst /%,,$(src)),$(abspath $(src)),$(src))
+ 
+ ccflags-y += -I$(src)/include \
+              -I$(src)
+diff -ru a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/hwtracing/coresight/mali/Kbuild b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/hwtracing/coresight/mali/Kbuild
+--- a/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/hwtracing/coresight/mali/Kbuild	2026-12-22 01:57:29.000000000 +0300
++++ b/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/hwtracing/coresight/mali/Kbuild	2027-01-01 23:01:42.627624425 +0300
+@@ -20,7 +20,7 @@
+ 
+ # make $(src) as absolute path if it is not already, by prefixing $(srctree)
+ # This is to prevent any build issue due to wrong path.
+-src:=$(if $(patsubst /%,,$(src)),$(srctree)/$(src),$(src))
++src:=$(if $(patsubst /%,,$(src)),$(abspath $(src)),$(src))
+ 
+ #
+ # ccflags
