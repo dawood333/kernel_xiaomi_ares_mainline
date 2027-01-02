@@ -97,6 +97,23 @@ jobs:
           tar -czf release/gpu-modules.tar.gz gpu-ko
           (cd release && sha256sum * > SHA256SUMS)
 
+      - name: Pack boot.img (ramdisk taken from release G)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir stock boot extra
+          gh release download G -R "$GITHUB_REPOSITORY" -p boot.7z -D stock
+          7z x -ostock stock/boot.7z
+          cp wifi-ko/*.ko gpu-ko/*.ko extra/
+          find modroot extra -name '*.ko' -exec "$HOME/clang/bin/llvm-strip" --strip-debug {} +
+          python3 ci/boot/mkboot.py stock/boot.img release/Image.gz release/mt6893-xiaomi-ares.dtb \
+            ci/boot/modules.load boot/boot.img modroot extra
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ares-boot-img
+          path: boot/boot.img
+
       - uses: actions/upload-artifact@v7
         with:
           name: ares-kernel-wifi-${{ github.sha }}
