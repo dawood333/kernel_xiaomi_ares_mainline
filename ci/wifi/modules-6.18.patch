@@ -1,0 +1,1268 @@
+diff --git a/connectivity/bt/mt66xx/6858/Kbuild b/connectivity/bt/mt66xx/6858/Kbuild
+index 3cfc6a4..4ff93d2 100644
+--- a/connectivity/bt/mt66xx/6858/Kbuild
++++ b/connectivity/bt/mt66xx/6858/Kbuild
+@@ -1,5 +1,5 @@
+ BT_PLATFORM := 6858
+ LOG_TAG := [BT_Drv][btif]
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../btif/Kbuild
+diff --git a/connectivity/bt/mt66xx/6877/Kbuild b/connectivity/bt/mt66xx/6877/Kbuild
+index 64ff330..b714e16 100644
+--- a/connectivity/bt/mt66xx/6877/Kbuild
++++ b/connectivity/bt/mt66xx/6877/Kbuild
+@@ -1,5 +1,5 @@
+ BT_PLATFORM := 6877
+ LOG_TAG := [BT_Drv][btif]
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../btif/Kbuild
+diff --git a/connectivity/bt/mt66xx/6878/Kbuild b/connectivity/bt/mt66xx/6878/Kbuild
+index a88fb59..ddee84f 100644
+--- a/connectivity/bt/mt66xx/6878/Kbuild
++++ b/connectivity/bt/mt66xx/6878/Kbuild
+@@ -1,5 +1,5 @@
+ BT_PLATFORM := 6878
+ LOG_TAG := [BT_Drv][btif]
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../btif/Kbuild
+diff --git a/connectivity/bt/mt66xx/6879/Kbuild b/connectivity/bt/mt66xx/6879/Kbuild
+index ead7a5b..f50a6a0 100644
+--- a/connectivity/bt/mt66xx/6879/Kbuild
++++ b/connectivity/bt/mt66xx/6879/Kbuild
+@@ -1,5 +1,5 @@
+ BT_PLATFORM := 6879
+ LOG_TAG := [BT_Drv][btif]
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../btif/Kbuild
+diff --git a/connectivity/bt/mt66xx/6885/Kbuild b/connectivity/bt/mt66xx/6885/Kbuild
+index 50d9428..0e4bff2 100644
+--- a/connectivity/bt/mt66xx/6885/Kbuild
++++ b/connectivity/bt/mt66xx/6885/Kbuild
+@@ -1,5 +1,5 @@
+ BT_PLATFORM := 6885
+ LOG_TAG := [BT_Drv][btif]
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../btif/Kbuild
+diff --git a/connectivity/bt/mt66xx/6886/Kbuild b/connectivity/bt/mt66xx/6886/Kbuild
+index ca5857b..dc61739 100644
+--- a/connectivity/bt/mt66xx/6886/Kbuild
++++ b/connectivity/bt/mt66xx/6886/Kbuild
+@@ -1,5 +1,5 @@
+ BT_PLATFORM := 6886
+ LOG_TAG := [BT_Drv][btif]
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../btif/Kbuild
+diff --git a/connectivity/bt/mt66xx/6893/Kbuild b/connectivity/bt/mt66xx/6893/Kbuild
+index 8ce8e98..40cba2d 100644
+--- a/connectivity/bt/mt66xx/6893/Kbuild
++++ b/connectivity/bt/mt66xx/6893/Kbuild
+@@ -1,5 +1,5 @@
+ BT_PLATFORM := 6893
+ LOG_TAG := [BT_Drv][btif]
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../btif/Kbuild
+diff --git a/connectivity/bt/mt66xx/6895/Kbuild b/connectivity/bt/mt66xx/6895/Kbuild
+index 30cbd53..bcca578 100644
+--- a/connectivity/bt/mt66xx/6895/Kbuild
++++ b/connectivity/bt/mt66xx/6895/Kbuild
+@@ -1,5 +1,5 @@
+ BT_PLATFORM := 6895
+ LOG_TAG := [BT_Drv][btif]
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../btif/Kbuild
+diff --git a/connectivity/bt/mt66xx/6897/Kbuild b/connectivity/bt/mt66xx/6897/Kbuild
+index 345dffa..ae7897c 100644
+--- a/connectivity/bt/mt66xx/6897/Kbuild
++++ b/connectivity/bt/mt66xx/6897/Kbuild
+@@ -1,5 +1,5 @@
+ BT_PLATFORM := 6897
+ LOG_TAG := [BT_Drv][btif]
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../btif/Kbuild
+diff --git a/connectivity/bt/mt66xx/6899/Kbuild b/connectivity/bt/mt66xx/6899/Kbuild
+index 8c12496..031d730 100644
+--- a/connectivity/bt/mt66xx/6899/Kbuild
++++ b/connectivity/bt/mt66xx/6899/Kbuild
+@@ -1,5 +1,5 @@
+ BT_PLATFORM := 6899
+ LOG_TAG := [BT_Drv][btif]
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../btif/Kbuild
+diff --git a/connectivity/bt/mt66xx/6983/Kbuild b/connectivity/bt/mt66xx/6983/Kbuild
+index 243fd18..a8a2552 100644
+--- a/connectivity/bt/mt66xx/6983/Kbuild
++++ b/connectivity/bt/mt66xx/6983/Kbuild
+@@ -1,5 +1,5 @@
+ BT_PLATFORM := 6983
+ LOG_TAG := [BT_Drv][btif]
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../btif/Kbuild
+diff --git a/connectivity/bt/mt66xx/btif/Kbuild b/connectivity/bt/mt66xx/btif/Kbuild
+index 29e07b6..157444f 100644
+--- a/connectivity/bt/mt66xx/btif/Kbuild
++++ b/connectivity/bt/mt66xx/btif/Kbuild
+@@ -15,7 +15,7 @@ else
+ LINUXINCLUDE := $(DEVCIE_MODULES_INCLUDE) $(LINUXINCLUDE)
+ TOP := $(srctree)/..
+ endif
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ $(info [bt_drv] btif/Kbuild KO_PATH=$(KO_PATH) DEVICE_MODULES_PATH=$(DEVICE_MODULES_PATH))
+ 
+ ifndef TOP
+diff --git a/connectivity/bt/mt66xx/wmt/Kbuild b/connectivity/bt/mt66xx/wmt/Kbuild
+index 8f27a9e..14960c5 100644
+--- a/connectivity/bt/mt66xx/wmt/Kbuild
++++ b/connectivity/bt/mt66xx/wmt/Kbuild
+@@ -9,7 +9,7 @@ else
+ LINUXINCLUDE := $(DEVCIE_MODULES_INCLUDE) $(LINUXINCLUDE)
+ TOP := $(srctree)/..
+ endif
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ # Necessary Check
+ 
+diff --git a/connectivity/common/Kbuild b/connectivity/common/Kbuild
+index b67e2de..5b368da 100644
+--- a/connectivity/common/Kbuild
++++ b/connectivity/common/Kbuild
+@@ -156,7 +156,7 @@
+ #    ccflags-y += -D MTK_WCN_COMBO_CHIP_SUPPORT
+ #endif
+ 
+-#KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++#KO_CODE_PATH := $(abspath $(src))
+ 
+ #ccflags-y += -I$(KO_CODE_PATH)/common_main/linux/include
+ #ccflags-y += -I$(KO_CODE_PATH)/common_detect/drv_init/inc
+diff --git a/connectivity/connfem/Kbuild b/connectivity/connfem/Kbuild
+index fa31d46..0d6ae43 100644
+--- a/connectivity/connfem/Kbuild
++++ b/connectivity/connfem/Kbuild
+@@ -6,7 +6,7 @@ ifeq ($(CFG_CONNFEM_PLAT), x86)
+ endif
+ 
+ ifeq ($(KBUILD_CONNFEM_ENABLED), yes)
+-    KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++    KO_CODE_PATH := $(abspath $(src))
+     include $(KO_CODE_PATH)/Kbuild.main
+ endif
+ 
+diff --git a/connectivity/connfem/Kbuild.main b/connectivity/connfem/Kbuild.main
+index 04cc4a0..72879bb 100644
+--- a/connectivity/connfem/Kbuild.main
++++ b/connectivity/connfem/Kbuild.main
+@@ -41,7 +41,7 @@ endif
+ ###############################################################################
+ # Include Paths
+ ###############################################################################
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ ccflags-y += -I$(KO_CODE_PATH)/include
+ 
+diff --git a/connectivity/conninfra/Kbuild b/connectivity/conninfra/Kbuild
+index 239b3ef..40c01dc 100644
+--- a/connectivity/conninfra/Kbuild
++++ b/connectivity/conninfra/Kbuild
+@@ -46,7 +46,7 @@ ccflags-y += -Wno-error=format
+ ccflags-y += -Wno-error=format-extra-args
+ 
+ ###############################################################################
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ MODULE_NAME := conninfra
+ ifeq ($(CONFIG_WLAN_DRV_BUILD_IN),y)
+diff --git a/connectivity/gps/data_link/plat/v010/Kbuild b/connectivity/gps/data_link/plat/v010/Kbuild
+index d8033b1..eb8b9b9 100644
+--- a/connectivity/gps/data_link/plat/v010/Kbuild
++++ b/connectivity/gps/data_link/plat/v010/Kbuild
+@@ -7,7 +7,7 @@
+ GPS_PLATFORM := v010
+ MODULE_NAME := gps_drv_dl_$(GPS_PLATFORM)
+ obj-m += $(MODULE_NAME).o
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ ccflags-y += -DMTK_GENERIC_HAL
+ ccflags-y += -DGPS_DL_HAS_CONNINFRA_DRV=1
+diff --git a/connectivity/gps/data_link/plat/v030/Kbuild b/connectivity/gps/data_link/plat/v030/Kbuild
+index d487e44..3b039c4 100644
+--- a/connectivity/gps/data_link/plat/v030/Kbuild
++++ b/connectivity/gps/data_link/plat/v030/Kbuild
+@@ -71,7 +71,7 @@
+ #GPS_PLATFORM := v030
+ #MODULE_NAME := gps_drv_dl_$(GPS_PLATFORM)
+ #obj-m += $(MODULE_NAME).o
+-#KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++#KO_PATH := $(abspath $(src))
+ 
+ #GPS_DRV_CONTROL_LNA := n
+ #GPS_DL_HAS_MOCK := n
+diff --git a/connectivity/gps/data_link/plat/v050/Kbuild b/connectivity/gps/data_link/plat/v050/Kbuild
+index db1d783..c5a9daf 100644
+--- a/connectivity/gps/data_link/plat/v050/Kbuild
++++ b/connectivity/gps/data_link/plat/v050/Kbuild
+@@ -71,7 +71,7 @@
+ #GPS_PLATFORM := v050
+ #MODULE_NAME := gps_drv_dl_$(GPS_PLATFORM)
+ #obj-m += $(MODULE_NAME).o
+-#KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++#KO_PATH := $(abspath $(src))
+ 
+ #ifeq ($(CONFIG_MTK_COMBO_CHIP_CONSYS_6897),y)
+ ##ccflags-y += -D GPS_DL_EMI_BASE_TO_VLP=1
+diff --git a/connectivity/gps/data_link/plat/v051/Kbuild b/connectivity/gps/data_link/plat/v051/Kbuild
+index 5a1bcd2..99d49cc 100644
+--- a/connectivity/gps/data_link/plat/v051/Kbuild
++++ b/connectivity/gps/data_link/plat/v051/Kbuild
+@@ -71,7 +71,7 @@
+ #GPS_PLATFORM := v051
+ #MODULE_NAME := gps_drv_dl_$(GPS_PLATFORM)
+ #obj-m += $(MODULE_NAME).o
+-#KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++#KO_PATH := $(abspath $(src))
+ 
+ #GPS_DRV_CONTROL_LNA := n
+ #GPS_DL_HAS_MOCK := n
+diff --git a/connectivity/gps/data_link/plat/v060/Kbuild b/connectivity/gps/data_link/plat/v060/Kbuild
+index 8ab6d64..6b7b3e8 100644
+--- a/connectivity/gps/data_link/plat/v060/Kbuild
++++ b/connectivity/gps/data_link/plat/v060/Kbuild
+@@ -71,7 +71,7 @@
+ #GPS_PLATFORM := v060
+ #MODULE_NAME := gps_drv_dl_$(GPS_PLATFORM)
+ #obj-m += $(MODULE_NAME).o
+-#KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++#KO_PATH := $(abspath $(src))
+ 
+ #GPS_DRV_CONTROL_LNA := n
+ #GPS_DL_HAS_MOCK := n
+diff --git a/connectivity/gps/data_link/plat/v061/Kbuild b/connectivity/gps/data_link/plat/v061/Kbuild
+index fc8a7ce..fa35f6a 100644
+--- a/connectivity/gps/data_link/plat/v061/Kbuild
++++ b/connectivity/gps/data_link/plat/v061/Kbuild
+@@ -71,7 +71,7 @@
+ #GPS_PLATFORM := v061
+ #MODULE_NAME := gps_drv_dl_$(GPS_PLATFORM)
+ #obj-m += $(MODULE_NAME).o
+-#KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++#KO_PATH := $(abspath $(src))
+ 
+ #GPS_DRV_CONTROL_LNA := n
+ #GPS_DL_HAS_MOCK := n
+diff --git a/connectivity/gps/data_link/plat/v062/Kbuild b/connectivity/gps/data_link/plat/v062/Kbuild
+index 273c013..0417a19 100644
+--- a/connectivity/gps/data_link/plat/v062/Kbuild
++++ b/connectivity/gps/data_link/plat/v062/Kbuild
+@@ -71,7 +71,7 @@
+ #GPS_PLATFORM := v062
+ #MODULE_NAME := gps_drv_dl_$(GPS_PLATFORM)
+ #obj-m += $(MODULE_NAME).o
+-#KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++#KO_PATH := $(abspath $(src))
+ 
+ #GPS_DRV_CONTROL_LNA := n
+ #GPS_DL_HAS_MOCK := n
+diff --git a/connectivity/gps/gps_stp/Kbuild b/connectivity/gps/gps_stp/Kbuild
+index 3dd6fb4..f98188f 100644
+--- a/connectivity/gps/gps_stp/Kbuild
++++ b/connectivity/gps/gps_stp/Kbuild
+@@ -36,7 +36,7 @@
+ ## Force build fail on modpost warning
+ #KBUILD_MODPOST_FAIL_ON_WARNINGS := y
+ 
+-#KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++#KO_CODE_PATH := $(abspath $(src))
+ 
+ ###############################################################################
+ 
+diff --git a/connectivity/wlan/adaptor/build/connac1x/Kbuild b/connectivity/wlan/adaptor/build/connac1x/Kbuild
+index 212c9d6..f898109 100644
+--- a/connectivity/wlan/adaptor/build/connac1x/Kbuild
++++ b/connectivity/wlan/adaptor/build/connac1x/Kbuild
+@@ -1,5 +1,5 @@
+ CONNAC_VER := 1_0
+ MODULE_NAME := wmt_chrdev_wifi
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../../Kbuild
+diff --git a/connectivity/wlan/adaptor/build/connac2x/Kbuild b/connectivity/wlan/adaptor/build/connac2x/Kbuild
+index b52c289..cd3d04a 100644
+--- a/connectivity/wlan/adaptor/build/connac2x/Kbuild
++++ b/connectivity/wlan/adaptor/build/connac2x/Kbuild
+@@ -1,5 +1,5 @@
+ CONNAC_VER := 2_0
+ MODULE_NAME := wmt_chrdev_wifi_connac2
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../../Kbuild
+diff --git a/connectivity/wlan/adaptor/build/connac3x/Kbuild b/connectivity/wlan/adaptor/build/connac3x/Kbuild
+index b1ca886..19bd508 100644
+--- a/connectivity/wlan/adaptor/build/connac3x/Kbuild
++++ b/connectivity/wlan/adaptor/build/connac3x/Kbuild
+@@ -1,5 +1,5 @@
+ CONNAC_VER := 3_0
+ MODULE_NAME := wmt_chrdev_wifi_connac3
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ include $(KO_PATH)/../../Kbuild
+diff --git a/connectivity/wlan/core/gen4m/Kbuild b/connectivity/wlan/core/gen4m/Kbuild
+index f5afcfe..4fa5d94 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild
++++ b/connectivity/wlan/core/gen4m/Kbuild
+@@ -4,7 +4,7 @@
+ $(info MODULE_NAME $(MODULE_NAME))
+ $(info Segment: $(SEGMENT))
+ 
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ ifeq ($(SEGMENT), SP)
+     # build ko by connac version
+     include $(KO_CODE_PATH)/Kbuild.$(subst wlan_drv_gen4m_,,$(MODULE_NAME))
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6765 b/connectivity/wlan/core/gen4m/Kbuild.6765
+index e62796b..5d5bc10 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6765
++++ b/connectivity/wlan/core/gen4m/Kbuild.6765
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6765
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6768 b/connectivity/wlan/core/gen4m/Kbuild.6768
+index 6279114..49f4fa1 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6768
++++ b/connectivity/wlan/core/gen4m/Kbuild.6768
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6768
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6781 b/connectivity/wlan/core/gen4m/Kbuild.6781
+index a786378..aff7de0 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6781
++++ b/connectivity/wlan/core/gen4m/Kbuild.6781
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6781
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6789 b/connectivity/wlan/core/gen4m/Kbuild.6789
+index 5933873..068d66a 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6789
++++ b/connectivity/wlan/core/gen4m/Kbuild.6789
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6789
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6855 b/connectivity/wlan/core/gen4m/Kbuild.6855
+index 68c8ec1..a24f864 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6855
++++ b/connectivity/wlan/core/gen4m/Kbuild.6855
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6855
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6877 b/connectivity/wlan/core/gen4m/Kbuild.6877
+index 484f778..3a98e3b 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6877
++++ b/connectivity/wlan/core/gen4m/Kbuild.6877
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6877
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6878 b/connectivity/wlan/core/gen4m/Kbuild.6878
+index 61051a7..d21f817 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6878
++++ b/connectivity/wlan/core/gen4m/Kbuild.6878
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6878
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6891 b/connectivity/wlan/core/gen4m/Kbuild.6891
+index 8996edb..be37b6f 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6891
++++ b/connectivity/wlan/core/gen4m/Kbuild.6891
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6891
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6893 b/connectivity/wlan/core/gen4m/Kbuild.6893
+index 2ec6b52..133302c 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6893
++++ b/connectivity/wlan/core/gen4m/Kbuild.6893
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6893
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6895 b/connectivity/wlan/core/gen4m/Kbuild.6895
+index 19e5d56..76036a0 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6895
++++ b/connectivity/wlan/core/gen4m/Kbuild.6895
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6895
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6897 b/connectivity/wlan/core/gen4m/Kbuild.6897
+index c8c1db3..a8ddb9a 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6897
++++ b/connectivity/wlan/core/gen4m/Kbuild.6897
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6897
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6899 b/connectivity/wlan/core/gen4m/Kbuild.6899
+index 65ee5e5..79fd4e7 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6899
++++ b/connectivity/wlan/core/gen4m/Kbuild.6899
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6899
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6985_6639 b/connectivity/wlan/core/gen4m/Kbuild.6985_6639
+index d0a51f5..d331459 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6985_6639
++++ b/connectivity/wlan/core/gen4m/Kbuild.6985_6639
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6639
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6989_6639 b/connectivity/wlan/core/gen4m/Kbuild.6989_6639
+index d4dfec9..de9e0e9 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6989_6639
++++ b/connectivity/wlan/core/gen4m/Kbuild.6989_6639
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6639
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6989_6639_dppm b/connectivity/wlan/core/gen4m/Kbuild.6989_6639_dppm
+index bb04e5a..4c87ee8 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6989_6639_dppm
++++ b/connectivity/wlan/core/gen4m/Kbuild.6989_6639_dppm
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6639
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6989_6639_dx3_tc10sp b/connectivity/wlan/core/gen4m/Kbuild.6989_6639_dx3_tc10sp
+index 7e91d23..bb86573 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6989_6639_dx3_tc10sp
++++ b/connectivity/wlan/core/gen4m/Kbuild.6989_6639_dx3_tc10sp
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6639
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6989_6653 b/connectivity/wlan/core/gen4m/Kbuild.6989_6653
+index c232da2..300ad84 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6989_6653
++++ b/connectivity/wlan/core/gen4m/Kbuild.6989_6653
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6991_6639_tc10sp b/connectivity/wlan/core/gen4m/Kbuild.6991_6639_tc10sp
+index 2bc381c..7d7cd6a 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6991_6639_tc10sp
++++ b/connectivity/wlan/core/gen4m/Kbuild.6991_6639_tc10sp
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6639
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6991_6653 b/connectivity/wlan/core/gen4m/Kbuild.6991_6653
+index c763a5e..6a07b35 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6991_6653
++++ b/connectivity/wlan/core/gen4m/Kbuild.6991_6653
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_2g2a b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_2g2a
+index 7936d0d..c2acde5 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_2g2a
++++ b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_2g2a
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5 b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5
+index 64464ea..f3d1507 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5
++++ b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_2g2a b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_2g2a
+index 1535adb..e43975b 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_2g2a
++++ b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_2g2a
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_2g2a_tc10sp b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_2g2a_tc10sp
+index 96541bd..d7e306f 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_2g2a_tc10sp
++++ b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_2g2a_tc10sp
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_pcie_l2 b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_pcie_l2
+index 9aee39e..713ae40 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_pcie_l2
++++ b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_pcie_l2
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_triband b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_triband
+index 7569ef9..93c4b72 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_triband
++++ b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_dx5_triband
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_triband b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_triband
+index 6e8e6db..7ed939f 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6991_6653_triband
++++ b/connectivity/wlan/core/gen4m/Kbuild.6991_6653_triband
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6993_6653 b/connectivity/wlan/core/gen4m/Kbuild.6993_6653
+index e326cf6..1a37e2b 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6993_6653
++++ b/connectivity/wlan/core/gen4m/Kbuild.6993_6653
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.6993_6653_triband b/connectivity/wlan/core/gen4m/Kbuild.6993_6653_triband
+index cba7c1d..942798a 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.6993_6653_triband
++++ b/connectivity/wlan/core/gen4m/Kbuild.6993_6653_triband
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.eap_6639 b/connectivity/wlan/core/gen4m/Kbuild.eap_6639
+index ad2d0d5..fa76ded 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.eap_6639
++++ b/connectivity/wlan/core/gen4m/Kbuild.eap_6639
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6639
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.eap_6653 b/connectivity/wlan/core/gen4m/Kbuild.eap_6653
+index 6982e51..1040964 100644
+--- a/connectivity/wlan/core/gen4m/Kbuild.eap_6653
++++ b/connectivity/wlan/core/gen4m/Kbuild.eap_6653
+@@ -1,5 +1,5 @@
+ # Sources path
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ # KO specfied attributes
+ WLAN_CHIP_ID := 6653
+diff --git a/connectivity/wlan/core/gen4m/Kbuild.main b/connectivity/wlan/core/gen4m/Kbuild.main
+index 1eeb41c..837320b 100755
+--- a/connectivity/wlan/core/gen4m/Kbuild.main
++++ b/connectivity/wlan/core/gen4m/Kbuild.main
+@@ -7,7 +7,7 @@ else
+     LINUXINCLUDE := $(DEVCIE_MODULES_INCLUDE) $(LINUXINCLUDE)
+     TOP := $(srctree)/..
+ endif
+-KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_PATH := $(abspath $(src))
+ 
+ ccflags-y :=
+ CFG_DIR ?= $(KO_CODE_PATH)/configs
+diff --git a/connectivity/wlan/core/gen4m/Makefile.none b/connectivity/wlan/core/gen4m/Makefile.none
+index bc3850c..8c85860 100644
+--- a/connectivity/wlan/core/gen4m/Makefile.none
++++ b/connectivity/wlan/core/gen4m/Makefile.none
+@@ -77,7 +77,7 @@ export CONFIG_CHIP_RESET_SUPPORT=n
+ export CONFIG_MSCS_FAST_PATH_SUPPORT=y
+ 
+ # leverage Makefile for common build option
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ include Kbuild.main
+ 
+ ##############################################################
+diff --git a/connectivity/wlan/core/gen4m/Makefile.none_sta b/connectivity/wlan/core/gen4m/Makefile.none_sta
+index 36656b5..9f6f855 100644
+--- a/connectivity/wlan/core/gen4m/Makefile.none_sta
++++ b/connectivity/wlan/core/gen4m/Makefile.none_sta
+@@ -71,7 +71,7 @@ export CONFIG_BUILD_NONE_STA=y
+ export CONFIG_WOW_SUPPORT=n
+ 
+ # leverage Makefile for common build option
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ include Kbuild.main
+ 
+ ##############################################################
+diff --git a/connectivity/wlan/core/gen4m/build/connac1x/6765/Makefile b/connectivity/wlan/core/gen4m/build/connac1x/6765/Makefile
+index c045d02..7b5ef6f 100644
+--- a/connectivity/wlan/core/gen4m/build/connac1x/6765/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac1x/6765/Makefile
+@@ -1,4 +1,4 @@
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 1_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac1x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac1x/6768/Makefile b/connectivity/wlan/core/gen4m/build/connac1x/6768/Makefile
+index 9325b6f..4747d4c 100644
+--- a/connectivity/wlan/core/gen4m/build/connac1x/6768/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac1x/6768/Makefile
+@@ -1,4 +1,4 @@
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 1_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac1x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac1x/6781/Makefile b/connectivity/wlan/core/gen4m/build/connac1x/6781/Makefile
+index 4737985..4faac40 100644
+--- a/connectivity/wlan/core/gen4m/build/connac1x/6781/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac1x/6781/Makefile
+@@ -1,4 +1,4 @@
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 1_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac1x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac1x/6789/Makefile b/connectivity/wlan/core/gen4m/build/connac1x/6789/Makefile
+index 757f326..cad7ebd 100644
+--- a/connectivity/wlan/core/gen4m/build/connac1x/6789/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac1x/6789/Makefile
+@@ -1,4 +1,4 @@
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 1_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac1x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac1x/6855/Makefile b/connectivity/wlan/core/gen4m/build/connac1x/6855/Makefile
+index e114a66..10b4bf1 100644
+--- a/connectivity/wlan/core/gen4m/build/connac1x/6855/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac1x/6855/Makefile
+@@ -1,4 +1,4 @@
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 1_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac1x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac2x/6877/Makefile b/connectivity/wlan/core/gen4m/build/connac2x/6877/Makefile
+index 443153f..7240467 100644
+--- a/connectivity/wlan/core/gen4m/build/connac2x/6877/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac2x/6877/Makefile
+@@ -1,4 +1,4 @@
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 2_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac2x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac2x/6878/Makefile b/connectivity/wlan/core/gen4m/build/connac2x/6878/Makefile
+index 24ce635..16cd2c7 100644
+--- a/connectivity/wlan/core/gen4m/build/connac2x/6878/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac2x/6878/Makefile
+@@ -1,4 +1,4 @@
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 2_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac2x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac2x/6891/Makefile b/connectivity/wlan/core/gen4m/build/connac2x/6891/Makefile
+index 926e8b7..cbcb2bc 100644
+--- a/connectivity/wlan/core/gen4m/build/connac2x/6891/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac2x/6891/Makefile
+@@ -1,4 +1,4 @@
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 2_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac2x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac2x/6893/Makefile b/connectivity/wlan/core/gen4m/build/connac2x/6893/Makefile
+index 21e305a..7f1e91e 100644
+--- a/connectivity/wlan/core/gen4m/build/connac2x/6893/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac2x/6893/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 2_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac2x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac2x/6895/Makefile b/connectivity/wlan/core/gen4m/build/connac2x/6895/Makefile
+index 3b44ffc..1c3d9a6 100644
+--- a/connectivity/wlan/core/gen4m/build/connac2x/6895/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac2x/6895/Makefile
+@@ -1,4 +1,4 @@
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 2_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac2x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac2x/6897/Makefile b/connectivity/wlan/core/gen4m/build/connac2x/6897/Makefile
+index 4c88899..319cf48 100644
+--- a/connectivity/wlan/core/gen4m/build/connac2x/6897/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac2x/6897/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 2_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac2x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac2x/6899/Makefile b/connectivity/wlan/core/gen4m/build/connac2x/6899/Makefile
+index f601eb5..891a7c9 100644
+--- a/connectivity/wlan/core/gen4m/build/connac2x/6899/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac2x/6899/Makefile
+@@ -1,4 +1,4 @@
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 2_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac2x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6985_6639/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6985_6639/Makefile
+index c1b1e8f..abf214a 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6985_6639/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6985_6639/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6989_6639/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6989_6639/Makefile
+index 1f51c99..2137f1e 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6989_6639/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6989_6639/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_dppm/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_dppm/Makefile
+index d7c8392..d22b6a3 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_dppm/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_dppm/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_dx3_tc10sp/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_dx3_tc10sp/Makefile
+index 75b7374..1cc315d 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_dx3_tc10sp/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_dx3_tc10sp/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6989_6653/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6989_6653/Makefile
+index ad36655..97c3e37 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6989_6653/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6989_6653/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6991_6639_tc10sp/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6991_6639_tc10sp/Makefile
+index f42b634..1d747bd 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6991_6639_tc10sp/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6991_6639_tc10sp/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653/Makefile
+index 5c6a98d..fa6a453 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_2g2a/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_2g2a/Makefile
+index ab2f5f8..1286c7e 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_2g2a/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_2g2a/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5/Makefile
+index 80e8261..731aa65 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_2g2a/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_2g2a/Makefile
+index f191d3d..f5082f7 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_2g2a/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_2g2a/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_2g2a_tc10sp/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_2g2a_tc10sp/Makefile
+index 6f4901c..7634d0d 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_2g2a_tc10sp/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_2g2a_tc10sp/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_pcie_l2/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_pcie_l2/Makefile
+index 80e8d8e..1bfeea7 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_pcie_l2/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_pcie_l2/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_triband/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_triband/Makefile
+index 07c55e5..4b2e8ba 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_triband/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_dx5_triband/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_triband/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_triband/Makefile
+index c7f52a9..2839482 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_triband/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6991_6653_triband/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6993_6653/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6993_6653/Makefile
+index 2ee88e0..4a0174b 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6993_6653/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6993_6653/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/6993_6653_triband/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/6993_6653_triband/Makefile
+index cf6aa93..6598477 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/6993_6653_triband/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/6993_6653_triband/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/Makefile
+index ea6620a..c0b622f 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/eap_6639/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/eap_6639/Makefile
+index a0a1fbb..72aa342 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/eap_6639/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/eap_6639/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/build/connac3x/eap_6653/Makefile b/connectivity/wlan/core/gen4m/build/connac3x/eap_6653/Makefile
+index 05dba61..688fd46 100644
+--- a/connectivity/wlan/core/gen4m/build/connac3x/eap_6653/Makefile
++++ b/connectivity/wlan/core/gen4m/build/connac3x/eap_6653/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-2-Clause
+-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
++KO_CODE_PATH := $(abspath $(src))
+ 
+ _CONNAC_VER := 3_0
+ _CONNAC_DENPENDENCY_SYMBOLS := wlan/adaptor/build/connac3x/Module.symvers
+diff --git a/connectivity/wlan/core/gen4m/os/linux/gl_cfg80211.c b/connectivity/wlan/core/gen4m/os/linux/gl_cfg80211.c
+index dc427ab..5328a74 100755
+--- a/connectivity/wlan/core/gen4m/os/linux/gl_cfg80211.c
++++ b/connectivity/wlan/core/gen4m/os/linux/gl_cfg80211.c
+@@ -9820,7 +9820,7 @@ int mtk_cfg_stop_ap(struct wiphy *wiphy, struct net_device *dev)
+ #endif
+ }
+ 
+-int mtk_cfg_set_wiphy_params(struct wiphy *wiphy,
++int mtk_cfg_set_wiphy_params(struct wiphy *wiphy, int radio_idx,
+ 			     u32 changed)
+ {
+ 	struct GLUE_INFO *prGlueInfo = NULL;
+@@ -9871,7 +9871,7 @@ int mtk_cfg_set_bitrate_mask(struct wiphy *wiphy,
+ }
+ 
+ int mtk_cfg_set_txpower(struct wiphy *wiphy,
+-			struct wireless_dev *wdev,
++			struct wireless_dev *wdev, int radio_idx,
+ 			enum nl80211_tx_power_setting type, int mbm)
+ {
+ 	struct GLUE_INFO *prGlueInfo = NULL;
+@@ -9893,7 +9893,7 @@ int mtk_cfg_set_txpower(struct wiphy *wiphy,
+ }
+ 
+ int mtk_cfg_get_txpower(struct wiphy *wiphy,
+-			struct wireless_dev *wdev,
++			struct wireless_dev *wdev, int radio_idx,
+ #if KERNEL_VERSION(6, 14, 0) <= CFG80211_VERSION_CODE
+ 			unsigned int link_id,
+ #endif
+diff --git a/connectivity/wlan/core/gen4m/os/linux/gl_kal.c b/connectivity/wlan/core/gen4m/os/linux/gl_kal.c
+index 810d651..33f83c9 100755
+--- a/connectivity/wlan/core/gen4m/os/linux/gl_kal.c
++++ b/connectivity/wlan/core/gen4m/os/linux/gl_kal.c
+@@ -21,6 +21,7 @@
+  *                    E X T E R N A L   R E F E R E N C E S
+  *******************************************************************************
+  */
++#include <net/gro.h>
+ #include "gl_os.h"
+ #include "gl_kal.h"
+ #include "gl_wext.h"
+@@ -2046,14 +2047,12 @@ uint32_t kal_is_skb_gro(struct ADAPTER *prAdapter, uint8_t ucBssIdx)
+ 
+ static inline void napi_gro_flush_list(struct napi_struct *napi)
+ {
+-	napi_gro_flush(napi, false);
+-#if KERNEL_VERSION(5, 4, 0) <= CFG80211_VERSION_CODE
+-	if (napi->rx_count) {
+-		netif_receive_skb_list(&napi->rx_list);
+-		INIT_LIST_HEAD(&napi->rx_list);
+-		napi->rx_count = 0;
++	gro_flush(&napi->gro, false);
++	if (napi->gro.rx_count) {
++		netif_receive_skb_list(&napi->gro.rx_list);
++		INIT_LIST_HEAD(&napi->gro.rx_list);
++		napi->gro.rx_count = 0;
+ 	}
+-#endif
+ }
+ 
+ void kal_gro_flush_queue(struct GLUE_INFO *prGlueInfo)
+@@ -2088,11 +2087,11 @@ void kal_gro_flush(struct ADAPTER *prAdapter)
+ 	if (CHECK_FOR_TIMEOUT(kalGetTimeTick(),
+ 		prGlueInfo->tmGROFlushTimeout,
+ 		prWifiVar->ucGROFlushTimeout)) {
+-		napi_gro_flush(&prGlueInfo->napi, false);
++		napi_gro_flush_list(&prGlueInfo->napi);
+ 		DBGLOG_LIMITED(INIT, TRACE, "napi_gro_flush.\n");
+ #if KERNEL_VERSION(5, 4, 0) <= CFG80211_VERSION_CODE
+ 		prGlueInfo->u4PendingFlushNum =
+-			prGlueInfo->napi.rx_count;
++			prGlueInfo->napi.gro.rx_count;
+ #else
+ 		prGlueInfo->u4PendingFlushNum = 0;
+ #endif
+@@ -7192,6 +7191,11 @@ enum hrtimer_restart kalHrtimerTimeout(struct hrtimer *prHrtimer)
+ 	return HRTIMER_NORESTART;
+ }
+ 
++static enum hrtimer_restart kalHrtimerNop(struct hrtimer *t)
++{
++	return HRTIMER_NORESTART;
++}
++
+ /*----------------------------------------------------------------------------*/
+ /*!
+  * @brief  Initialize hrtimer.
+@@ -7199,7 +7203,8 @@ enum hrtimer_restart kalHrtimerTimeout(struct hrtimer *prHrtimer)
+ /*----------------------------------------------------------------------------*/
+ void kalHrtimerInit(struct hrtimer *prTimer)
+ {
+-	hrtimer_init(prTimer, CLOCK_BOOTTIME, HRTIMER_MODE_ABS);
++	hrtimer_setup(prTimer, kalHrtimerNop, CLOCK_BOOTTIME,
++		      HRTIMER_MODE_ABS);
+ }
+ 
+ /*----------------------------------------------------------------------------*/
+diff --git a/connectivity/wlan/core/gen4m/os/linux/gl_p2p_kal.c b/connectivity/wlan/core/gen4m/os/linux/gl_p2p_kal.c
+index db5d17c..5cd78d0 100644
+--- a/connectivity/wlan/core/gen4m/os/linux/gl_p2p_kal.c
++++ b/connectivity/wlan/core/gen4m/os/linux/gl_p2p_kal.c
+@@ -21,6 +21,12 @@
+ #include "precomp.h"
+ #include "gl_wext.h"
+ 
++#ifndef CONFIG_WIRELESS_EXT
++/* no wext events without WIRELESS_EXT; cfg80211 reports state */
++#include <net/iw_handler.h>
++#define wireless_send_event(dev, cmd, wrqu, extra) do { } while (0)
++#endif
++
+ #if CFG_ENABLE_WIFI_DIRECT
+ #if CFG_SUPPORT_IDC_RIL_BRIDGE_NOTIFY
+ #include <net/cnss_utils.h>
+diff --git a/connectivity/wlan/core/gen4m/os/linux/gl_plat.c b/connectivity/wlan/core/gen4m/os/linux/gl_plat.c
+index b63eb0c..1b2b2a6 100644
+--- a/connectivity/wlan/core/gen4m/os/linux/gl_plat.c
++++ b/connectivity/wlan/core/gen4m/os/linux/gl_plat.c
+@@ -75,7 +75,7 @@ void kalSetTaskUtilMinPct(int pid, unsigned int min)
+ 
+ 	/* get task_struct */
+ 	rcu_read_lock();
+-	p = find_task_by_vpid(pid);
++	p = pid_task(find_vpid(pid), PIDTYPE_PID);
+ 	if (likely(p))
+ 		get_task_struct(p);
+ 	rcu_read_unlock();
+diff --git a/connectivity/wlan/core/gen4m/os/linux/gl_vendor.c b/connectivity/wlan/core/gen4m/os/linux/gl_vendor.c
+index bce90e6..fe51983 100755
+--- a/connectivity/wlan/core/gen4m/os/linux/gl_vendor.c
++++ b/connectivity/wlan/core/gen4m/os/linux/gl_vendor.c
+@@ -867,6 +867,7 @@ static int32_t get_priv_size(uint16_t args)
+ int mtk_cfg80211_vendor_iw_cmd(struct wiphy *wiphy,
+ 	struct wireless_dev *wdev, const void *data, int data_len)
+ {
++#ifdef CONFIG_WEXT_PRIV
+ 	char cmd[1024] = {0};
+ 	char *out = cmd;
+ 	uint16_t cmd_size = sizeof(cmd);
+@@ -1148,6 +1149,9 @@ error:
+ 		kalMemFree(buffer, VIR_MEM_TYPE, sizeof(struct char));
+ 
+ 	return i4BytesWritten;
++#else
++	return -EOPNOTSUPP;
++#endif
+ }
+ 
+ int mtk_cfg80211_vendor_iw_cmd_driver(struct wiphy *wiphy,
+diff --git a/connectivity/wlan/core/gen4m/os/linux/gl_wext.c b/connectivity/wlan/core/gen4m/os/linux/gl_wext.c
+index ab8da1a..858803f 100644
+--- a/connectivity/wlan/core/gen4m/os/linux/gl_wext.c
++++ b/connectivity/wlan/core/gen4m/os/linux/gl_wext.c
+@@ -31,6 +31,12 @@
+ 
+ #if CFG_SUPPORT_WAPI
+ #include "gl_sec.h"
++
++#ifndef CONFIG_WIRELESS_EXT
++/* no wext events without WIRELESS_EXT; cfg80211 reports state */
++#include <net/iw_handler.h>
++#define wireless_send_event(dev, cmd, wrqu, extra) do { } while (0)
++#endif
+ #endif
+ 
+ /* compatibility to wireless extensions */
+diff --git a/connectivity/wlan/core/gen4m/os/linux/include/gl_cfg80211.h b/connectivity/wlan/core/gen4m/os/linux/include/gl_cfg80211.h
+index 3d9a8ed..c3bb2b6 100644
+--- a/connectivity/wlan/core/gen4m/os/linux/include/gl_cfg80211.h
++++ b/connectivity/wlan/core/gen4m/os/linux/include/gl_cfg80211.h
+@@ -779,7 +779,7 @@ int mtk_cfg_stop_ap(struct wiphy *wiphy, struct net_device *dev,
+ #else
+ int mtk_cfg_stop_ap(struct wiphy *wiphy, struct net_device *dev);
+ #endif
+-int mtk_cfg_set_wiphy_params(struct wiphy *wiphy,
++int mtk_cfg_set_wiphy_params(struct wiphy *wiphy, int radio_idx,
+ 			     u32 changed);
+ #if (KERNEL_VERSION(5, 19, 2) <= CFG80211_VERSION_CODE) || \
+ 	(CFG_ADVANCED_80211_MLO == 1)
+@@ -795,10 +795,10 @@ int mtk_cfg_set_bitrate_mask(struct wiphy *wiphy,
+ 			     const struct cfg80211_bitrate_mask *mask);
+ #endif
+ int mtk_cfg_set_txpower(struct wiphy *wiphy,
+-			struct wireless_dev *wdev,
++			struct wireless_dev *wdev, int radio_idx,
+ 			enum nl80211_tx_power_setting type, int mbm);
+ int mtk_cfg_get_txpower(struct wiphy *wiphy,
+-			struct wireless_dev *wdev,
++			struct wireless_dev *wdev, int radio_idx,
+ #if KERNEL_VERSION(6, 14, 0) <= CFG80211_VERSION_CODE
+ 			unsigned int link_id,
+ #endif
+diff --git a/connectivity/wlan/core/gen4m/os/none/include/gl_cfg80211.h b/connectivity/wlan/core/gen4m/os/none/include/gl_cfg80211.h
+index 6709a17..8330d8c 100644
+--- a/connectivity/wlan/core/gen4m/os/none/include/gl_cfg80211.h
++++ b/connectivity/wlan/core/gen4m/os/none/include/gl_cfg80211.h
+@@ -656,17 +656,17 @@ int mtk_cfg_change_beacon(struct wiphy *wiphy,
+ 			  struct cfg80211_beacon_data *info);
+ int mtk_cfg_stop_ap(struct wiphy *wiphy,
+ 		    struct net_device *dev);
+-int mtk_cfg_set_wiphy_params(struct wiphy *wiphy,
++int mtk_cfg_set_wiphy_params(struct wiphy *wiphy, int radio_idx,
+ 			     u32 changed);
+ int mtk_cfg_set_bitrate_mask(struct wiphy *wiphy,
+ 			     struct net_device *dev,
+ 			     const u8 *peer,
+ 			     const struct cfg80211_bitrate_mask *mask);
+ int mtk_cfg_set_txpower(struct wiphy *wiphy,
+-			struct wireless_dev *wdev,
++			struct wireless_dev *wdev, int radio_idx,
+ 			enum nl80211_tx_power_setting type, int mbm);
+ int mtk_cfg_get_txpower(struct wiphy *wiphy,
+-			struct wireless_dev *wdev,
++			struct wireless_dev *wdev, int radio_idx,
+ 			int *dbm);
+ #endif /* (CFG_ENABLE_WIFI_DIRECT_CFG_80211 != 0) */
+ 
