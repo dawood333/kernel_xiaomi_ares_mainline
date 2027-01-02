@@ -23,3 +23,7 @@ build "$D/drivers/misc/mediatek/connectivity" CONFIG_MTK_COMBO=m
 build "$C/conninfra" CFG_CONNINFRA_COCLOCK_SUPPORT=n
 build "$C/wlan/adaptor/build/connac2x" CONNAC_VER=2_0 MODULE_NAME=wmt_chrdev_wifi_connac2
 build "$C/wlan/core/gen4m" MODULE_NAME=wlan_drv_gen4m_6893 SEGMENT=SP CONFIG_MTK_CONNSYS_DEDICATED_LOG_PATH=y
+# Bluetooth (needs the BTIF UART-DMA driver) and GPS
+build "$D/drivers/misc/mediatek/btif" CONFIG_MTK_BTIF=m
+build "$C/bt/mt66xx/6893"
+build "$C/gps/data_link/plat/v010"

@@ -1,0 +1,39 @@
+diff --git a/connectivity/bt/mt66xx/btif/btmtk_beif.c b/connectivity/bt/mt66xx/btif/btmtk_beif.c
+index 5158782..c6ccb9c 100644
+--- a/connectivity/bt/mt66xx/btif/btmtk_beif.c
++++ b/connectivity/bt/mt66xx/btif/btmtk_beif.c
+@@ -627,7 +627,7 @@ static int beif_rx_thread(void *p_data)
+ 	int ret;
+ 
+ 	sch_param.sched_priority = MAX_RT_PRIO - 10;
+-	ret = sched_setscheduler(current, SCHED_RR, &sch_param);
++	ret = (sched_set_fifo(current), 0);
+ 	pr_info("%s prio = %d, ret = %d\n", __func__, sch_param.sched_priority, ret);
+ 
+ 	while (1) {
+diff --git a/connectivity/bt/mt66xx/btif/btmtk_dbg.c b/connectivity/bt/mt66xx/btif/btmtk_dbg.c
+index 9517e95..86b9b35 100644
+--- a/connectivity/bt/mt66xx/btif/btmtk_dbg.c
++++ b/connectivity/bt/mt66xx/btif/btmtk_dbg.c
+@@ -313,7 +313,7 @@ int bt_dbg_set_rt_thread_runtime(int par1, int par2, int par3)
+ 	}
+ 	policy = par2;
+ 	params.sched_priority = par3;
+-	ret = sched_setscheduler(cif_dev->tx_thread, policy, &params);
++	ret = (sched_set_fifo(cif_dev->tx_thread), 0);
+ 	BTMTK_INFO("%s: ret[%d], policy[%d], sched_priority[%d]", __func__, ret, policy, params.sched_priority);
+ 
+ 	return 0;
+diff --git a/connectivity/bt/mt66xx/btif/btmtk_mt66xx.c b/connectivity/bt/mt66xx/btif/btmtk_mt66xx.c
+index 2263022..00d16b5 100644
+--- a/connectivity/bt/mt66xx/btif/btmtk_mt66xx.c
++++ b/connectivity/bt/mt66xx/btif/btmtk_mt66xx.c
+@@ -1907,7 +1907,7 @@ int32_t btmtk_set_power_on(struct hci_dev *hdev, u_int8_t for_precal)
+ 
+ 	if(g_bt_dbg_st.rt_thd_enable) {
+ 		sch_param.sched_priority = MAX_RT_PRIO - 20;
+-		sch_ret = sched_setscheduler(cif_dev->tx_thread, SCHED_FIFO, &sch_param);
++		sch_ret = (sched_set_fifo(cif_dev->tx_thread), 0);
+ 		BTMTK_INFO("sch_ret = %d", sch_ret);
+ 		if (sch_ret != 0)
+ 			BTMTK_INFO("set RT thread failed");
