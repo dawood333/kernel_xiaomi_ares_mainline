@@ -43,3 +43,4 @@ wlan_drv_gen4m_6893.ko
 btif_drv.ko
 bt_drv_6893.ko
 gps_drv_dl_v010.ko
+mali_kbase.ko
