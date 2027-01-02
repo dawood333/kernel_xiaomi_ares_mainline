@@ -108,6 +108,14 @@ jobs:
           find modroot extra -name '*.ko' -exec "$HOME/clang/bin/llvm-strip" --strip-debug {} +
           python3 ci/boot/mkboot.py stock/boot.img release/Image.gz release/mt6893-xiaomi-ares.dtb \
             ci/boot/modules.load boot/boot.img modroot extra
+          # AVB hash footer, same algorithm as the stock image; AOSP's public test key
+          git init -q avb
+          git -C avb fetch -q --depth=1 https://github.com/LineageOS/android_external_avb 01ecfc9c3df4fbe3e785185742f3313252e70a18
+          git -C avb checkout -q FETCH_HEAD
+          python3 avb/avbtool.py add_hash_footer --image boot/boot.img --partition_name boot \
+            --partition_size "$(stat -c %s stock/boot.img)" --algorithm SHA256_RSA4096 \
+            --key avb/test/data/testkey_rsa4096.pem
+          python3 avb/avbtool.py info_image --image boot/boot.img
 
       - uses: actions/upload-artifact@v7
         with:
